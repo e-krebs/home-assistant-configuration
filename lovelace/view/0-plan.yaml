@@ -68,9 +68,11 @@ cards:
         cards:
           - type: markdown
             content: >
+              <br />
               <center> {{ states('weather.lilas') }} </center>
           - type: tile
             entity: sensor.lilas_cloud_cover
+            name: couverture nuageuse (météo france)
             features:
               - type: "bar-gauge"
       - type: vertical-stack
@@ -79,21 +81,25 @@ cards:
             cards:
               - type: tile
                 entity: sensor.lilas_daily_precipitation
+                name: précipitations (météo france)
                 features:
                   - type: "bar-gauge"
               - type: tile
                 entity: sensor.lilas_rain_chance
+                name: "% pluie (météo france)"
                 features:
                   - type: "bar-gauge"
           - type: horizontal-stack
             cards:
               - type: tile
                 entity: weather.tomorrow_io_home_daily
+                name: précipitations (tomorrow.io)
                 features:
                   - type: "precipitation-forecast"
                     forecast_type: hourly
               - type: tile
                 entity: weather.lilas
+                name: précipitations (météo france)
                 features:
                   - type: "precipitation-forecast"
                     forecast_type: hourly
@@ -101,10 +107,12 @@ cards:
             cards:
               - type: tile
                 entity: sensor.lilas_snow_chance
+                name: "% neige (météo france)"
                 features:
                   - type: "bar-gauge"
               - type: tile
                 entity: sensor.lilas_freeze_chance
+                name: "% gel (météo france)"
                 features:
                   - type: "bar-gauge"
   - type: vertical-stack
@@ -113,12 +121,14 @@ cards:
         cards:
           - type: tile
             entity: weather.tomorrow_io_home_daily
+            name: températures (tomorrow.io)
             features:
               - type: "temperature-forecast"
                 forecast_type: daily
                 days_to_show: 5
           - type: tile
             entity: weather.tomorrow_io_home_daily
+            name: précipitations (tomorrow.io)
             features:
               - type: "precipitation-forecast"
                 forecast_type: daily
@@ -128,12 +138,14 @@ cards:
         cards:
           - type: tile
             entity: weather.lilas
+            name: températures (météo france)
             features:
               - type: "temperature-forecast"
                 forecast_type: daily
                 days_to_show: 5
           - type: tile
             entity: weather.lilas
+            name: précipitations (météo france)
             features:
               - type: "precipitation-forecast"
                 forecast_type: daily
