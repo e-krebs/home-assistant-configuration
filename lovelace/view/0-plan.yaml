@@ -26,6 +26,17 @@ cards:
         entity: media_player.beam
       - type: tile
         entity: media_player.shield_universal
+      - type: tile
+        entity: sensor.emmanuel_time_asleep
+        features:
+          - type: trend-graph
+            hours_to_show: 175
+      - type: tile
+        entity: sensor.fitbit_air_battery
+        features:
+          - type: "bar-gauge"
+            min: 0
+            max: 100
   - type: vertical-stack
     title: météo
     cards:

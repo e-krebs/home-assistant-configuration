@@ -1,0 +1,7 @@
+recorder:
+  include:
+    entities:
+      - sensor.emmanuel_time_asleep
+      - sensor.emmanuel_time_in_bed
+      - sensor.emmanuel_time_awake
+      - sensor.fitbit_air_battery
