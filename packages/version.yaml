@@ -8,11 +8,11 @@ sensor:
   - platform: rest
     resource: !secret endpoint_release
     name: release_version
-    value_template: '{{ value_json.homeassistant.yellow }}'
+    value_template: "{{ value_json.homeassistant.yellow }}"
 
 command_line:
   - sensor:
-      command: 'curl http://supervisor/supervisor/available_updates -H "Authorization: Bearer $(printenv SUPERVISOR_TOKEN)" | jq ''{"updates": [.data.available_updates[] | .update_type]}'''
+      command: 'curl --unix-socket "$SUPERVISOR_SOCKET" http://localhost/supervisor/available_updates | jq ''{"updates": [.data.available_updates[] | .update_type]}'''
       name: updater
       scan_interval: 600
       value_template: "{{ value_json.updates | length }}"
@@ -48,8 +48,8 @@ automation:
     action:
       - service: notify.mobile_app_phone_manu
         data:
-          message: '{{ states(''sensor.updater'') }} pending update(s) available'
+          message: "{{ states('sensor.updater') }} pending update(s) available"
           data:
             icon: /local/notification/cloud-download.png
             clickAction: !secret endpoint_config
-            tag: 'update'
+            tag: "update"
